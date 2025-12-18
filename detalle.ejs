@@ -1,0 +1,182 @@
+<h2 class="titulo-cobro">💵 Cobro Mesa <%= id_mesa %></h2>
+
+<div class="card-cobro">
+
+<table class="tabla-pedido">
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Cant</th>
+      <th>Subtotal</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% pedido.forEach(p => { %>
+    <tr>
+      <td><%= p.nombre %></td>
+      <td class="center"><%= p.cantidad %></td>
+      <td class="right">S/ <%= p.subtotal %></td>
+    </tr>
+    <% }) %>
+  </tbody>
+
+  <tfoot>
+    <tr class="total-row">
+      <th colspan="2">TOTAL</th>
+      <th>S/ <%= total.toFixed(2) %></th>
+    </tr>
+  </tfoot>
+</table>
+
+<form method="POST" action="/caja/cobrar" class="form-pago">
+  <input type="hidden" name="id_mesa" value="<%= id_mesa %>">
+
+  <label>💳 Método de pago</label>
+  <select name="metodo_pago" required>
+    <option value="">Seleccione</option>
+    <option value="EFECTIVO">💵 Efectivo</option>
+    <option value="TARJETA">💳 Tarjeta</option>
+    <option value="YAPE">📱 Yape</option>
+    <option value="PLIN">📲 Plin</option>
+  </select>
+
+ <div class="acciones">
+  <button type="submit" class="btn-confirmar">
+    💰 COBRAR
+  </button>
+
+  <button type="button" class="btn-back" onclick="volverMenu()">
+    ⬅ Cancelar
+  </button>
+</div>
+
+</form>
+
+</div>
+<style>
+  .titulo-cobro {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 26px;
+}
+
+.card-cobro {
+  max-width: 600px;
+  margin: auto;
+  background: #574c4c;
+  color: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(117, 106, 106, 0.4);
+}
+
+.tabla-pedido {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+    color: #fff;
+
+}
+
+.tabla-pedido th {
+  background: #333;
+  padding: 10px;
+}
+
+.tabla-pedido td {
+  padding: 10px;
+  border-bottom: 1px solid #444;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+.total-row th {
+  background: #4f4545;
+  font-size: 18px;
+  color: #00e676;
+}
+
+.form-pago label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-pago select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 18px;
+}
+
+.btn-confirmar {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-confirmar:hover {
+  background: #218838;
+}
+
+/* 📱 Responsive */
+@media (max-width: 480px) {
+  .titulo-cobro {
+    font-size: 22px;
+  }
+}
+.acciones {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-confirmar {
+  flex: 2;
+}
+
+.btn-back {
+  flex: 1;
+  padding: 14px;
+  font-size: 16px;
+  background: #6c757d;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-back:hover {
+  background: #5a6268;
+}
+
+/* 📱 En móvil se apilan */
+@media (max-width: 480px) {
+  .acciones {
+    flex-direction: column;
+  }
+}
+
+
+</style>
+<script>
+function volverMenu(){
+  window.location.href = '/caja/mesas'; 
+  // 👆 cambia esta ruta si tu menú principal es otra
+}
+</script>

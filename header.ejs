@@ -1,0 +1,84 @@
+<header class="top-bar">
+  <div class="left"></div>
+
+  <div class="right">
+    <div class="dropdown">
+      <span class="btn logout-btn">Cerrar sesión</span>
+
+      <div class="dropdown-menu">
+        <a href="/logout">Cerrar sesión</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+/* === HEADER === */
+/* === HEADER COMPACTO === */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;              /* 👈 ALTURA CONTROLADA */
+  padding: 0 16px;           /* 👈 SIN padding vertical */
+  background: #1e1e1e;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+/* CONTENEDOR DERECHO */
+.right {
+  display: flex;
+  align-items: center;
+}
+
+/* BOTÓN TEXTO */
+.btn {
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/* === DROPDOWN === */
+.dropdown {
+  position: relative;
+}
+
+/* BOTÓN CERRAR */
+.logout-btn {
+  background: none;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* MENÚ */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 140px;
+  background: #fff;
+  border: 1px solid #ccc;
+  z-index: 1000;
+}
+
+/* LINKS */
+.dropdown-menu a {
+  display: block;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: #000;
+  font-size: 13px;
+}
+
+.dropdown-menu a:hover {
+  background: #f2f2f2;
+}
+
+/* HOVER */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+</style>

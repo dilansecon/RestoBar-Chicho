@@ -1,0 +1,144 @@
+<h2 class="titulo-cobro">💰 Cobro Mesa <%= mesa %></h2>
+
+<div class="card-cobro">
+
+  <table class="tabla-pedido">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cant.</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% pedido.forEach(p => { %>
+        <tr>
+          <td><%= p.nombre %></td>
+          <td class="center"><%= p.cantidad %></td>
+          <td class="right">S/ <%= p.subtotal %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="total">
+    Total: <span>S/ <%= total %></span>
+  </div>
+
+  <form method="POST" class="form-pago">
+    <label>💳 Forma de pago</label>
+
+    <select name="forma_pago" required>
+      <option value="">Seleccione</option>
+      <option value="EFECTIVO">💵 Efectivo</option>
+      <option value="YAPE">📱 Yape</option>
+      <option value="PLIN">📲 Plin</option>
+      <option value="TARJETA">💳 Tarjeta</option>
+    </select>
+
+    <button type="submit" class="btn-confirmar">
+      ✅ Confirmar pago
+    </button>
+  </form>
+
+</div>
+<style>
+    .titulo-cobro {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 26px;
+}
+
+.card-cobro {
+  max-width: 600px;
+  margin: auto;
+  background: #1f1f1f;
+  color: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+/* 📋 Tabla */
+.tabla-pedido {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.tabla-pedido th {
+  background: #333;
+  padding: 10px;
+  text-align: left;
+}
+
+.tabla-pedido td {
+  padding: 10px;
+  border-bottom: 1px solid #444;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+/* 💰 Total */
+.total {
+  font-size: 22px;
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.total span {
+  color: #00e676;
+  font-weight: bold;
+}
+
+/* 💳 Pago */
+.form-pago label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-pago select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20px;
+}
+
+/* ✅ Botón */
+.btn-confirmar {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-confirmar:hover {
+  background: #218838;
+}
+
+/* 📱 Responsive */
+@media (max-width: 480px) {
+  .titulo-cobro {
+    font-size: 22px;
+  }
+
+  .total {
+    font-size: 20px;
+  }
+}
+
+</style>

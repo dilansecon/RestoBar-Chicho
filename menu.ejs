@@ -1,0 +1,45 @@
+<header class="top-bar">
+  <h2>RestoBar Chicho</h2>
+  <a href="/logout" class="btn-logout">⏻</a>
+</header>
+<style>
+    .menu-mesero {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.card {
+  width: 220px;
+  height: 160px;
+  background: #222;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  padding: 20px;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.card:hover {
+  background: #333;
+}
+
+</style>
+
+<div class="menu-mesero">
+
+  <a href="/pos" class="card">
+    🍽️
+    <h3>Tomar Pedido</h3>
+    <p>Registrar pedidos por mesa</p>
+  </a>
+
+  <a href="/caja/mesas" class="card">
+    💵
+    <h3>Realizar Cobro</h3>
+    <p>Mesas con pedidos abiertos</p>
+  </a>
+
+</div>

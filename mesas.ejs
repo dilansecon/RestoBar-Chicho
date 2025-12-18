@@ -1,0 +1,82 @@
+<h2 class="titulo">🪑 Mesas con pedidos abiertos</h2>
+
+<ul class="lista-mesas">
+  <% mesas.forEach(m => { %>
+    <li class="mesa-item">
+      <span class="mesa-numero">
+        🪑 Mesa <%= m.numero_mesa %>
+      </span>
+
+      <a href="/caja/mesa/<%= m.id_mesa %>" class="btn-cobrar">
+        💵 Cobrar
+      </a>
+    </li>
+  <% }) %>
+      <button class="btn-back" onclick="volverMenu()">⬅ Mesero</button>
+</ul>
+<script>
+function volverMenu(){
+  window.location.href = '/mesero/menu'; 
+  // 👆 cambia esta ruta si tu menú principal es otra
+}
+</script>
+
+<style>
+.titulo {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.lista-mesas {
+  list-style: none;
+  padding: 0;
+  max-width: 500px;
+  margin: auto;
+}
+
+.mesa-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e1e;
+  color: #fff;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.mesa-numero {
+  font-size: 18px;
+}
+
+.btn-cobrar {
+  background: #28a745;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn-cobrar:hover {
+  background: #218838;
+}
+
+/* 📱 Responsive */
+@media (max-width: 480px) {
+  .mesa-item {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .btn-cobrar {
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>

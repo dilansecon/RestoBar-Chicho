@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login | Restaurante</title>
+
+<style>
+body {
+  background:#222;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:Arial;
+}
+
+.login-box {
+  background:#fff;
+  padding:30px;
+  width:300px;
+  border-radius:8px;
+}
+
+h2 {
+  text-align:center;
+  margin-bottom:20px;
+}
+
+input {
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+}
+
+button {
+  width:100%;
+  padding:10px;
+  background:#222;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+.error {
+  color:red;
+  text-align:center;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+  <h2>🔐 Login</h2>
+
+  <% if (error) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/login">
+    <input type="text" name="usuario" placeholder="Usuario" required>
+    <input type="password" name="password" placeholder="Contraseña" required>
+    <button type="submit">Ingresar</button>
+  </form>
+</div>
+
+</body>
+</html>

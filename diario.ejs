@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte Diario  Detallado</title>
+
+
+<style>
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th, td {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: center;
+}
+
+td:first-child {
+  text-align: left;
+}
+@media print {
+  button, form, input {
+    display: none !important;
+  }
+
+  body {
+    margin: 0;
+  }
+}
+
+</style>
+ <% if (usuario && usuario.rol === 'ADMIN') { %>
+      <a href="/reportes" class="btn">📊 Reportes</a>
+    <% } %>
+
+</head>
+<%- include('../partials/header', { usuario }) %>
+
+<body>
+
+<h2>📊 Reporte Diario Detallado</h2>
+
+<form method="GET" action="/reportes/diario" style="margin-bottom:15px;">
+  <label>📅 Seleccionar fecha:</label>
+  <input type="date" name="fecha" value="<%= fecha %>">
+  <button type="submit">Buscar</button>
+  <button type="button" onclick="window.print()">🖨 Imprimir</button>
+</form>
+
+
+
+<!-- COMIDAS -->
+<h3>🍽 COMIDAS</h3>
+
+<table>
+  <colgroup>
+    <col style="width:60%">
+    <col style="width:20%">
+    <col style="width:20%">
+  </colgroup>
+
+  <tr>
+    <th>Producto</th>
+    <th>Cantidad</th>
+    <th>Total (S/)</th>
+  </tr>
+
+  <% ventas.filter(v => v.tipo === 'PLATO').forEach(v => { %>
+  <tr>
+    <td><%= v.nombre %></td>
+    <td><%= v.cantidad %></td>
+    <td>S/ <%= Number(v.total).toFixed(2) %></td>
+  </tr>
+  <% }) %>
+
+  <tr>
+    <th colspan="2">TOTAL COMIDAS</th>
+    <th>S/ <%= Number(totalComidas).toFixed(2) %></th>
+  </tr>
+</table>
+
+<!-- BEBIDAS -->
+<h3>🥤 BEBIDAS</h3>
+
+<table>
+  <colgroup>
+    <col style="width:60%">
+    <col style="width:20%">
+    <col style="width:20%">
+  </colgroup>
+
+  <tr>
+    <th>Producto</th>
+    <th>Cantidad</th>
+    <th>Total (S/)</th>
+  </tr>
+
+  <% ventas.filter(v => v.tipo === 'BEBIDA').forEach(v => { %>
+  <tr>
+    <td><%= v.nombre %></td>
+    <td><%= v.cantidad %></td>
+    <td>S/ <%= Number(v.total).toFixed(2) %></td>
+  </tr>
+  <% }) %>
+
+  <tr>
+    <th colspan="2">TOTAL BEBIDAS</th>
+    <th>S/ <%= Number(totalBebidas).toFixed(2) %></th>
+  </tr>
+
+  <tr>
+    <th colspan="2">TOTAL GENERAL</th>
+    <th>S/ <%= Number(totalGeneral).toFixed(2) %></th>
+  </tr>
+</table>
+
+
+<!-- TOTAL GENERAL -->
+<h2>💰 TOTAL GENERAL DEL DÍA: S/ <%= totalGeneral.toFixed(2) %></h2>
+
+</body>
+</html>

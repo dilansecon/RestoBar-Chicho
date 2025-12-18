@@ -1,0 +1,120 @@
+<h2>📦 Cierre de Caja - <%= new Date().toLocaleDateString() %></h2>
+
+<h3>👤 Usuario: <%= usuario.nombre %></h3>
+
+<hr>
+
+<h3>📊 Resumen General</h3>
+<p>Ventas realizadas: <b><%= resumen.ventas || 0 %></b></p>
+<p>Total vendido: <b>S/ <%= (resumen.total || 0).toFixed(2) %></b></p>
+
+<hr>
+
+<h3>💳 Métodos de pago</h3>
+<table border="1" cellpadding="6">
+<tr>
+  <th>Método</th>
+  <th>Total</th>
+</tr>
+<% pagos.forEach(p => { %>
+<tr>
+  <td><%= p.metodo_pago %></td>
+  <td>S/ <%= p.total.toFixed(2) %></td>
+</tr>
+<% }) %>
+</table>
+
+<hr>
+
+<h3>🍽 Productos vendidos</h3>
+<table border="1" cellpadding="6">
+<tr>
+  <th>Producto</th>
+  <th>Cantidad</th>
+  <th>Total</th>
+</tr>
+<% productos.forEach(p => { %>
+<tr>
+  <td><%= p.nombre_producto %></td>
+  <td><%= p.cantidad %></td>
+  <td>S/ <%= p.total.toFixed(2) %></td>
+</tr>
+<% }) %>
+</table>
+
+<hr>
+
+<h3>🧾 Ventas del día</h3>
+<table border="1" cellpadding="6">
+<tr>
+  <th>#</th>
+  <th>Mesa</th>
+  <th>Método</th>
+  <th>Total</th>
+  <th>Hora</th>
+</tr>
+<% ventas.forEach(v => { %>
+<tr>
+  <td><%= v.id_venta %></td>
+  <td><%= v.id_mesa %></td>
+  <td><%= v.metodo_pago %></td>
+  <td>S/ <%= v.total.toFixed(2) %></td>
+  <td><%= v.hora %></td>
+</tr>
+<% }) %>
+</table>
+
+<br>
+
+<button onclick="window.print()">🖨 Imprimir cierre</button>
+
+<style>
+    .titulo-cierre {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 26px;
+}
+
+.card-cierre {
+  max-width: 500px;
+  margin: auto;
+  background: #3e3636;
+  color: #fff;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+}
+
+th {
+  background: #2b2525;
+}
+
+.total-row th {
+  background: #1f7a3a;
+  font-size: 18px;
+}
+
+.center { text-align: center; }
+.right { text-align: right; }
+
+.btn-cerrar {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  font-size: 18px;
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+</style>

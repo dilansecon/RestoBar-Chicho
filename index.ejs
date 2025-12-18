@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel de Reportes</title>
+
+<style>
+body { font-family: Arial; padding:30px; }
+h2 { margin-bottom:20px; }
+.menu { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:15px; }
+a, button {
+  padding:15px;
+  text-align:center;
+  background:#222;
+  color:white;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+}
+a:hover, button:hover { background:#444; }
+form { margin-top:30px; }
+input { padding:10px; margin-right:10px; }
+</style>
+</head>
+<%- include('../partials/header', { usuario }) %>
+
+<body>
+
+<h2>📊 Panel de Reportes</h2>
+
+<div class="menu">
+  <a href="/reportes/diario">📅 Reporte Diario</a>
+  <a href="/caja/cierre">📆 cierre de caja</a>
+  <a href="/reportes/comida">🍽️ Reporte por Comidas</a>
+  <a href="/reportes/bebidas">🥤 Reporte por Bebidas</a>
+  <a href="/reportes/general">📊 Reporte General</a>
+</div>
+
+<hr>
+
+<h3>🔍 Buscar Reportes</h3>
+
+<form action="/reportes/diario" method="get">
+  <label>Por día:</label>
+  <input type="date" name="fecha" required>
+  <button>Buscar</button>
+</form>
+
+<br>
+
+<form action="/reportes/mensual" method="get">
+  <label>Por mes:</label>
+  <input type="month" name="mes" required>
+  <button>Buscar</button>
+</form>
+
+</body>
+</html>
